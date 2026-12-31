@@ -6,7 +6,10 @@
   <title>اختيار هديتك بذوق</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <link
+    href="https://googleapis.com"
+    rel="stylesheet"
+  />
   <style>
     :root {
       --red-deep: #8f142d;
@@ -220,6 +223,13 @@
       color: var(--red-deep);
       padding: 8px 0;
       outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .price-input::-webkit-outer-spin-button,
+    .price-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
 
     .currency {
@@ -345,11 +355,11 @@
       <div class="summary-box" id="summaryBox"></div>
       <div class="actions">
         <button type="button" class="btn btn-back" id="editBtn">تعديل</button>
-        <a class="btn btn-whatsapp" id="sendBtn" href="#">ابعت على واتساب</a>
+        <a class="btn btn-whatsapp" id="sendBtn" href="#" target="_blank" rel="noopener noreferrer">ابعت على واتساب</a>
       </div>
     </section>
   </main>
 
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22" defer></script>
 </body>
 </html>
