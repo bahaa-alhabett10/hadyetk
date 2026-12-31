@@ -84,6 +84,17 @@ function animateSection(section) {
   section.classList.add("fade-in");
 }
 
+function updateWhatsappLink() {
+  const lines = steps.map((s) => `- ${s.key}: ${answers[s.key] || ""}`);
+  const message = `أهلاً، عايز ترشيح هدية:\n${lines.join("\n")}`;
+  sendBtn.href =
+    "https://whatsapp.com" +
+    "/send?phone=" +
+    whatsappNumber +
+    "&text=" +
+    encodeURIComponent(message);
+}
+
 function submitPrice(step, input) {
   const val = input.value.trim();
   if (!val || Number(val) <= 0) {
@@ -179,6 +190,7 @@ function renderStep() {
           `<div class="summary-row"><span class="summary-label">${s.key}</span><span class="summary-value">${answers[s.key] || ""}</span></div>`
       )
       .join("");
+    updateWhatsappLink();
   }
 }
 
@@ -192,17 +204,6 @@ backBtn.addEventListener("click", () => {
 editBtn.addEventListener("click", () => {
   currentStep = steps.length - 1;
   renderStep();
-});
-
-sendBtn.addEventListener("click", () => {
-  const lines = steps.map((s) => `- ${s.key}: ${answers[s.key] || ""}`);
-  const message = `أهلاً، عايز ترشيح هدية:\n${lines.join("\n")}`;
-  const url =
-    "https://whatsapp.com" +
-    whatsappNumber +
-    "&text=" +
-    encodeURIComponent(message);
-  window.location.href = url;
 });
 
 initSparkles();
