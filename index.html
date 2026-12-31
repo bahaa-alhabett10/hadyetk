@@ -6,7 +6,8 @@
   <title>اختيار هديتك بذوق</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link
+  <link href="https://googleapis.com" rel="stylesheet" />
+
     href="https://googleapis.com"
     rel="stylesheet"
   />
@@ -91,6 +92,45 @@
       height: 4px;
       border-radius: 0 0 99px 99px;
       background: linear-gradient(90deg, var(--pink-main), var(--gold), var(--red-main));
+    }
+
+    .welcome-box {
+      text-align: center;
+      padding: 12px 6px 6px;
+    }
+
+    .welcome-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      background: linear-gradient(135deg, #ffe3ee, #fff5f9);
+      border: 1.5px solid #f7bfd4;
+      box-shadow: 0 10px 24px rgba(200, 29, 69, 0.14);
+    }
+
+    .welcome-title {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--red-deep);
+      margin-bottom: 10px;
+    }
+
+    .welcome-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 16px;
     }
 
     .top-badge {
@@ -232,27 +272,6 @@
       margin: 0;
     }
 
-    .note-input {
-      width: 100%;
-      min-height: 110px;
-      resize: vertical;
-      border: none;
-      background: transparent;
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.65;
-      color: var(--ink);
-      padding: 8px 0;
-      outline: none;
-    }
-
-    .helper-hint {
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-top: 8px;
-    }
-
     .currency {
       padding: 4px 10px;
       border-radius: 10px;
@@ -282,7 +301,7 @@
     .summary-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       font-size: 14.5px;
       padding-bottom: 8px;
@@ -297,14 +316,11 @@
     .summary-label {
       color: var(--muted);
       font-weight: 600;
-      white-space: nowrap;
     }
 
     .summary-value {
       color: var(--red-deep);
       font-weight: 800;
-      text-align: left;
-      word-break: break-word;
     }
 
     .actions {
@@ -357,14 +373,27 @@
   <div class="sparkles" id="sparkles" aria-hidden="true"></div>
 
   <main class="card">
-    <div class="top-badge">🎀 أهلاً بيك في عالمنا الصغير.. اختار التفاصيل على راحتك، وسيب علينا لمسة الذوق والهدية اللي تفرّح القلب ✨</div>
+    <section id="welcomeView" class="welcome-box fade-in">
+      <div class="welcome-icon" aria-hidden="true">🎁</div>
+      <h1 class="welcome-title">أهلاً بيك</h1>
+      <p class="welcome-text">
+        نوّرت مكاننا الصغير ✨<br />
+        في خطوات بسيطة وسريعة هنساعدك تختار هدية على ذوقك وتفرّح قلب اللي بتحبهم من غير حيرة.
+      </p>
+      <button type="button" class="btn btn-next btn-start" id="startBtn">
+        دخول لاختيار الهدية
+      </button>
+    </section>
 
-    <div class="progress-wrap">
-      <div class="progress-bar" id="progressBar"></div>
+    <div id="flowHeader" class="hidden">
+      <div class="top-badge">🎀 أهلاً بيك في عالمنا الصغير.. اختار التفاصيل على راحتك، وسيب علينا لمسة الذوق والهدية اللي تفرّح القلب ✨</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="step-text" id="stepText"></div>
     </div>
-    <div class="step-text" id="stepText"></div>
 
-    <section id="questionView">
+    <section id="questionView" class="hidden">
       <h1 id="questionTitle"></h1>
       <div id="answerArea"></div>
       <div class="error-text hidden" id="errorText">اكتب الميزانية الأول عشان نكمل</div>
@@ -375,15 +404,3 @@
     </section>
 
     <section id="summaryView" class="hidden">
-      <h1>تفاصيل هديتك جاهزة 🎁</h1>
-      <div class="summary-box" id="summaryBox"></div>
-      <div class="actions">
-        <button type="button" class="btn btn-back" id="editBtn">تعديل</button>
-        <a class="btn btn-whatsapp" id="sendBtn" href="#" target="_blank" rel="noopener noreferrer">ابعت على واتساب</a>
-      </div>
-    </section>
-  </main>
-
-  <script src="script.js?v=23" defer></script>
-</body>
-</html>
