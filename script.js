@@ -44,12 +44,6 @@ const steps = [
     key: "الميزانية",
     type: "number",
     title: () => "ناوي تصرف في حدود كام؟"
-  },
-  {
-    key: "رسالة الكارت",
-    type: "textarea",
-    optional: true,
-    title: () => "تحب نكتب رسالة على الكارت؟ (اختياري)"
   }
 ];
 
@@ -57,6 +51,9 @@ let currentStep = 0;
 const answers = {};
 
 const sparkles = document.getElementById("sparkles");
+const welcomeView = document.getElementById("welcomeView");
+const startBtn = document.getElementById("startBtn");
+const flowHeader = document.getElementById("flowHeader");
 const progressBar = document.getElementById("progressBar");
 const stepText = document.getElementById("stepText");
 const questionView = document.getElementById("questionView");
@@ -92,9 +89,7 @@ function animateSection(section) {
 }
 
 function updateWhatsappLink() {
-  const lines = steps
-    .filter((s) => !s.optional || answers[s.key])
-    .map((s) => `- ${s.key}: ${answers[s.key] || ""}`);
+  const lines = steps.map((s) => `- ${s.key}: ${answers[s.key] || ""}`);
   const message = `أهلاً، عايز ترشيح هدية:\n${lines.join("\n")}`;
   const params = new URLSearchParams({
     phone: whatsappNumber,
@@ -117,37 +112,24 @@ function submitPrice(step, input) {
   renderStep();
 }
 
-function submitCardMessage(step, textarea) {
-  const val = textarea.value.trim();
-  if (val) {
-    answers[step.key] = val;
-  } else {
-    delete answers[step.key];
-  }
-  currentStep++;
-  renderStep();
-}
-
 function renderSummary() {
   summaryBox.innerHTML = "";
-  steps
-    .filter((s) => !s.optional || answers[s.key])
-    .forEach((s) => {
-      const row = document.createElement("div");
-      row.className = "summary-row";
+  steps.forEach((s) => {
+    const row = document.createElement("div");
+    row.className = "summary-row";
 
-      const label = document.createElement("span");
-      label.className = "summary-label";
-      label.textContent = s.key;
+    const label = document.createElement("span");
+    label.className = "summary-label";
+    label.textContent = s.key;
 
-      const value = document.createElement("span");
-      value.className = "summary-value";
-      value.textContent = answers[s.key] || "";
+    const value = document.createElement("span");
+    value.className = "summary-value";
+    value.textContent = answers[s.key] || "";
 
-      row.appendChild(label);
-      row.appendChild(value);
-      summaryBox.appendChild(row);
-    });
+    row.appendChild(label);
+    row.appendChild(value);
+    summaryBox.appendChild(row);
+  });
 }
 
 function renderStep() {
@@ -164,7 +146,6 @@ function renderStep() {
     stepText.textContent = `سؤال ${currentStep + 1} من ${total}`;
     questionTitle.textContent = step.title(answers);
     answerArea.innerHTML = "";
-    nextBtn.textContent = "التالي";
 
     if (step.type === "choice") {
       nextBtn.classList.add("hidden");
@@ -218,33 +199,6 @@ function renderStep() {
         if (e.key === "Enter") submitPrice(step, input);
       });
       setTimeout(() => input.focus(), 50);
-    } else if (step.type === "textarea") {
-      nextBtn.classList.remove("hidden");
-      const wrap = document.createElement("div");
-      wrap.className = "input-wrap";
-
-      const textarea = document.createElement("textarea");
-      textarea.className = "note-input";
-      textarea.maxLength = 250;
-      textarea.placeholder = "مثلاً: كل سنة وإنت طيب ودايماً منور حياتي";
-      textarea.value = answers[step.key] || "";
-
-      const hint = document.createElement("div");
-      hint.className = "helper-hint";
-      hint.textContent = "تقدر تسيب الخانة فاضية وتضغط تخطي (بحد أقصى 250 حرف)";
-
-      const updateBtnLabel = () => {
-        nextBtn.textContent = textarea.value.trim() ? "عرض الملخص" : "تخطي";
-      };
-      textarea.addEventListener("input", updateBtnLabel);
-      updateBtnLabel();
-
-      wrap.appendChild(textarea);
-      answerArea.appendChild(wrap);
-      answerArea.appendChild(hint);
-
-      nextBtn.onclick = () => submitCardMessage(step, textarea);
-      setTimeout(() => textarea.focus(), 50);
     }
 
     backBtn.classList.toggle("hidden", currentStep === 0);
@@ -260,6 +214,14 @@ function renderStep() {
   }
 }
 
+startBtn.addEventListener("click", () => {
+  welcomeView.classList.add("hidden");
+  flowHeader.classList.remove("hidden");
+  animateSection(flowHeader);
+  currentStep = 0;
+  renderStep();
+});
+
 backBtn.addEventListener("click", () => {
   if (currentStep > 0) {
     currentStep--;
@@ -273,4 +235,3 @@ editBtn.addEventListener("click", () => {
 });
 
 initSparkles();
-renderStep();
