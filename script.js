@@ -1,4 +1,4 @@
-const whatsappNumber = "201042575928";
+const whatsappNumber = "201043651364";
 
 const romanticRelations = ["خطيبتي", "زوجتي", "خطيبي", "زوجي"];
 const workRelations = ["زميلتي في الشغل", "زميلي في الشغل"];
