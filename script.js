@@ -1,0 +1,205 @@
+const whatsappNumber = "201042575928";
+
+const romanticRelations = ["خطيبتي", "زوجتي", "خطيبي", "زوجي"];
+const workRelations = ["زميلتي في الشغل", "زميلي في الشغل"];
+
+const steps = [
+  {
+    key: "الهدية رايحة لمين",
+    type: "choice",
+    title: () => "الهدية رايحة لمين؟",
+    options: () => ["ولد", "بنت"]
+  },
+  {
+    key: "الشخصية دي تقربلك إيه",
+    type: "choice",
+    title: (ans) =>
+      ans["الهدية رايحة لمين"] === "بنت"
+        ? "البنت دي تقربلك إيه؟"
+        : "الولد ده يقربلك إيه؟",
+    options: (ans) =>
+      ans["الهدية رايحة لمين"] === "بنت"
+        ? ["خطيبتي", "زوجتي", "أختي", "والدتي", "صاحبتي", "زميلتي في الشغل"]
+        : ["خطيبي", "زوجي", "أخويا", "والدي", "صاحبي", "زميلي في الشغل"]
+  },
+  {
+    key: "المناسبة",
+    type: "choice",
+    title: () => "المناسبة إيه؟",
+    options: (ans) => {
+      const rel = ans["الشخصية دي تقربلك إيه"];
+      if (romanticRelations.includes(rel)) {
+        return ["عيد ميلاد", "ذكرى خطوبة أو جواز", "مصالحة", "مفاجأة من غير مناسبة"];
+      }
+      if (workRelations.includes(rel)) {
+        return ["عيد ميلاد", "ترقية أو شغل جديد", "شكر وتقدير"];
+      }
+      if (rel === "والدتي" || rel === "والدي") {
+        return ["عيد ميلاد", "عيد الأم / عيد الأب", "شكر وفرحة بيهم"];
+      }
+      return ["عيد ميلاد", "تخرج أو نجاح", "فرح أو خطوبة", "مفاجأة من غير مناسبة"];
+    }
+  },
+  {
+    key: "الميزانية",
+    type: "number",
+    title: () => "ناوي تصرف في حدود كام؟"
+  }
+];
+
+let currentStep = 0;
+const answers = {};
+
+const sparkles = document.getElementById("sparkles");
+const progressBar = document.getElementById("progressBar");
+const stepText = document.getElementById("stepText");
+const questionView = document.getElementById("questionView");
+const summaryView = document.getElementById("summaryView");
+const questionTitle = document.getElementById("questionTitle");
+const answerArea = document.getElementById("answerArea");
+const errorText = document.getElementById("errorText");
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+const editBtn = document.getElementById("editBtn");
+const sendBtn = document.getElementById("sendBtn");
+const summaryBox = document.getElementById("summaryBox");
+
+function initSparkles() {
+  const symbols = ["✦", "❄", "•", "✧"];
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement("span");
+    el.className = "flake";
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = `${(i * 5.2) % 100}%`;
+    el.style.fontSize = `${10 + (i % 4) * 4}px`;
+    el.style.animationDuration = `${7 + (i % 6) * 2}s`;
+    el.style.animationDelay = `${(i % 7) * -1.4}s`;
+    sparkles.appendChild(el);
+  }
+}
+
+function animateSection(section) {
+  section.classList.remove("fade-in");
+  void section.offsetWidth;
+  section.classList.add("fade-in");
+}
+
+function submitPrice(step, input) {
+  const val = input.value.trim();
+  if (!val || Number(val) <= 0) {
+    errorText.classList.remove("hidden");
+    input.focus();
+    return;
+  }
+  errorText.classList.add("hidden");
+  answers[step.key] = `${val} جنيه`;
+  currentStep++;
+  renderStep();
+}
+
+function renderStep() {
+  const total = steps.length;
+  errorText.classList.add("hidden");
+
+  if (currentStep < total) {
+    questionView.classList.remove("hidden");
+    summaryView.classList.add("hidden");
+    animateSection(questionView);
+
+    const step = steps[currentStep];
+    progressBar.style.width = `${(currentStep / total) * 100}%`;
+    stepText.textContent = `سؤال ${currentStep + 1} من ${total}`;
+    questionTitle.textContent = step.title(answers);
+    answerArea.innerHTML = "";
+
+    if (step.type === "choice") {
+      nextBtn.classList.add("hidden");
+      const wrap = document.createElement("div");
+      wrap.className = "options";
+
+      step.options(answers).forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (answers[step.key] === opt) btn.classList.add("selected");
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if (answers[step.key] !== opt) {
+            for (let i = currentStep + 1; i < steps.length; i++) {
+              delete answers[steps[i].key];
+            }
+          }
+          answers[step.key] = opt;
+          currentStep++;
+          renderStep();
+        });
+        wrap.appendChild(btn);
+      });
+
+      answerArea.appendChild(wrap);
+    } else if (step.type === "number") {
+      nextBtn.classList.remove("hidden");
+      const wrap = document.createElement("div");
+      wrap.className = "input-wrap";
+
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = "1";
+      input.inputMode = "numeric";
+      input.placeholder = "مثلاً: 850";
+      input.className = "price-input";
+      input.value = (answers[step.key] || "").replace(" جنيه", "");
+
+      const unit = document.createElement("span");
+      unit.className = "currency";
+      unit.textContent = "جنيه";
+
+      wrap.appendChild(input);
+      wrap.appendChild(unit);
+      answerArea.appendChild(wrap);
+
+      nextBtn.onclick = () => submitPrice(step, input);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitPrice(step, input);
+      });
+      setTimeout(() => input.focus(), 50);
+    }
+
+    backBtn.classList.toggle("hidden", currentStep === 0);
+  } else {
+    questionView.classList.add("hidden");
+    summaryView.classList.remove("hidden");
+    animateSection(summaryView);
+    progressBar.style.width = "100%";
+    stepText.textContent = "الخطوة الأخيرة";
+
+    summaryBox.innerHTML = steps
+      .map(
+        (s) =>
+          `<div class="summary-row"><span class="summary-label">${s.key}</span><span class="summary-value">${answers[s.key] || ""}</span></div>`
+      )
+      .join("");
+  }
+}
+
+backBtn.addEventListener("click", () => {
+  if (currentStep > 0) {
+    currentStep--;
+    renderStep();
+  }
+});
+
+editBtn.addEventListener("click", () => {
+  currentStep = steps.length - 1;
+  renderStep();
+});
+
+sendBtn.addEventListener("click", () => {
+  const lines = steps.map((s) => `- ${s.key}: ${answers[s.key] || ""}`);
+  const message = `أهلاً، عايز ترشيح هدية:\n${lines.join("\n")}`;
+  const url = "https://wa.me" + "/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+});
+
+initSparkles();
+renderStep();

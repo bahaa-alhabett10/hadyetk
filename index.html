@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختيار هديتك بذوق</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --red-deep: #8f142d;
+      --red-main: #c81d45;
+      --pink-main: #f05a8c;
+      --pink-soft: #ffe3ee;
+      --gold: #f5c96b;
+      --ink: #2c1018;
+      --muted: #7a4b59;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 22px;
+      color: var(--ink);
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(240, 90, 140, 0.42), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(245, 201, 107, 0.28), transparent 34%),
+        linear-gradient(145deg, #4b0918 0%, #8f142d 48%, #c93b6b 100%);
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .flake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 238, 245, 0.85);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.9; }
+      88% { opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(220deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 490px;
+      padding: 28px 24px 26px;
+      border-radius: 28px;
+      background: rgba(255, 250, 252, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 26px 60px rgba(42, 4, 14, 0.42),
+        0 0 0 4px rgba(255, 198, 219, 0.22);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 26px;
+      left: 26px;
+      height: 4px;
+      border-radius: 0 0 99px 99px;
+      background: linear-gradient(90deg, var(--pink-main), var(--gold), var(--red-main));
+    }
+
+    .top-badge {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #ffe3ee, #fff5f9);
+      border: 1px solid #f7bfd4;
+      color: var(--red-deep);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .progress-wrap {
+      background: #f5dce5;
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--red-main), var(--pink-main), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .step-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .fade-in {
+      animation: slideUp 0.28s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: grid;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: right;
+      padding: 14px 18px;
+      border: 1.5px solid #f0c9d7;
+      border-radius: 16px;
+      background: #fff9fb;
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .option-btn::after {
+      content: "←";
+      font-size: 16px;
+      color: var(--pink-main);
+      transition: transform 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--red-main);
+      background: linear-gradient(90deg, #ffeaf2, #fff5f8);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(200, 29, 69, 0.14);
+    }
+
+    .option-btn:hover::after {
+      transform: translateX(-4px);
+    }
+
+    .option-btn.selected {
+      border-color: transparent;
+      background: linear-gradient(120deg, var(--red-main), var(--pink-main));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(200, 29, 69, 0.28);
+    }
+
+    .option-btn.selected::after {
+      color: #ffffff;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 16px;
+      border: 1.5px solid #f0c9d7;
+      background: #fff9fb;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--red-main);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(240, 90, 140, 0.18);
+    }
+
+    .price-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--red-deep);
+      padding: 8px 0;
+      outline: none;
+    }
+
+    .currency {
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: var(--pink-soft);
+      color: var(--red-deep);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .error-text {
+      color: #b81436;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 9px;
+    }
+
+    .summary-box {
+      background: linear-gradient(180deg, #fff6f9, #fffcfd);
+      border: 1.5px solid #f3cad9;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #efd0dc;
+    }
+
+    .summary-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-value {
+      color: var(--red-deep);
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 15px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-back {
+      background: #f9e3ec;
+      color: var(--red-deep);
+    }
+
+    .btn-next {
+      background: linear-gradient(120deg, var(--red-main), var(--pink-main));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(200, 29, 69, 0.28);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(120deg, #169c5b, #23b86e);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(22, 156, 91, 0.28);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="top-badge">🎀 أهلاً بيك في عالمنا الصغير.. اختار التفاصيل على راحتك، وسيب علينا لمسة الذوق والهدية اللي تفرّح القلب ✨</div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="step-text" id="stepText"></div>
+
+    <section id="questionView">
+      <h1 id="questionTitle"></h1>
+      <div id="answerArea"></div>
+      <div class="error-text hidden" id="errorText">اكتب الميزانية الأول عشان نكمل</div>
+      <div class="actions">
+        <button type="button" class="btn btn-back hidden" id="backBtn">رجوع</button>
+        <button type="button" class="btn btn-next hidden" id="nextBtn">التالي</button>
+      </div>
+    </section>
+
+    <section id="summaryView" class="hidden">
+      <h1>تفاصيل هديتك جاهزة 🎁</h1>
+      <div class="summary-box" id="summaryBox"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-back" id="editBtn">تعديل</button>
+        <button type="button" class="btn btn-whatsapp" id="sendBtn">ابعت على واتساب</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
