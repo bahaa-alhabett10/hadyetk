@@ -91,12 +91,14 @@ function animateSection(section) {
 function updateWhatsappLink() {
   const lines = steps.map((s) => `- ${s.key}: ${answers[s.key] || ""}`);
   const message = `أهلاً، عايز ترشيح هدية:\n${lines.join("\n")}`;
+  const host = ["api", "whatsapp", "com"].join(".");
   const params = new URLSearchParams({
     phone: whatsappNumber,
     text: message
   });
-  sendBtn.href = `https://whatsapp.com{params.toString()}`;
+  sendBtn.href = `https://${host}/send?${params.toString()}`;
 }
+
 
 function submitPrice(step, input) {
   const val = input.value.trim();
