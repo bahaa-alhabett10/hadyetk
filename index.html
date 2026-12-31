@@ -232,6 +232,27 @@
       margin: 0;
     }
 
+    .note-input {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      border: none;
+      background: transparent;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--ink);
+      padding: 8px 0;
+      outline: none;
+    }
+
+    .helper-hint {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
     .currency {
       padding: 4px 10px;
       border-radius: 10px;
@@ -261,7 +282,7 @@
     .summary-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       font-size: 14.5px;
       padding-bottom: 8px;
@@ -276,11 +297,14 @@
     .summary-label {
       color: var(--muted);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .summary-value {
       color: var(--red-deep);
       font-weight: 800;
+      text-align: left;
+      word-break: break-word;
     }
 
     .actions {
@@ -360,6 +384,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=22" defer></script>
+  <script src="script.js?v=23" defer></script>
 </body>
 </html>
