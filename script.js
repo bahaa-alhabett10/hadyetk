@@ -197,8 +197,12 @@ editBtn.addEventListener("click", () => {
 sendBtn.addEventListener("click", () => {
   const lines = steps.map((s) => `- ${s.key}: ${answers[s.key] || ""}`);
   const message = `أهلاً، عايز ترشيح هدية:\n${lines.join("\n")}`;
-  const url = "https://wa.me" + "/" + whatsappNumber + "?text=" + encodeURIComponent(message);
-  window.open(url, "_blank");
+  const url =
+    "https://whatsapp.com" +
+    whatsappNumber +
+    "&text=" +
+    encodeURIComponent(message);
+  window.location.href = url;
 });
 
 initSparkles();
