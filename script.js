@@ -65,6 +65,7 @@ const sendBtn = document.getElementById("sendBtn");
 const summaryBox = document.getElementById("summaryBox");
 
 function initSparkles() {
+  if (!sparkles) return;
   const symbols = ["✦", "❄", "•", "✧"];
   for (let i = 0; i < 20; i++) {
     const el = document.createElement("span");
@@ -87,32 +88,45 @@ function animateSection(section) {
 function updateWhatsappLink() {
   const lines = steps.map((s) => `- ${s.key}: ${answers[s.key] || ""}`);
   const message = `أهلاً، عايز ترشيح هدية:\n${lines.join("\n")}`;
-  const host = ["api", "whatsapp", "com"].join(".");
   const params = new URLSearchParams({
     phone: whatsappNumber,
     text: message
   });
-  sendBtn.href =
-    "https:" +
-    String.fromCharCode(47, 47) +
-    host +
-    String.fromCharCode(47) +
-    "send?" +
-    params.toString();
+  sendBtn.href = `https://whatsapp.com{params.toString()}`;
 }
-
 
 function submitPrice(step, input) {
   const val = input.value.trim();
-  if (!val || Number(val) <= 0) {
+  const num = Number(val);
+  if (!val || !Number.isFinite(num) || num <= 0) {
     errorText.classList.remove("hidden");
     input.focus();
     return;
   }
   errorText.classList.add("hidden");
-  answers[step.key] = `${val} جنيه`;
+  answers[step.key] = `${num} جنيه`;
   currentStep++;
   renderStep();
+}
+
+function renderSummary() {
+  summaryBox.innerHTML = "";
+  steps.forEach((s) => {
+    const row = document.createElement("div");
+    row.className = "summary-row";
+
+    const label = document.createElement("span");
+    label.className = "summary-label";
+    label.textContent = s.key;
+
+    const value = document.createElement("span");
+    value.className = "summary-value";
+    value.textContent = answers[s.key] || "";
+
+    row.appendChild(label);
+    row.appendChild(value);
+    summaryBox.appendChild(row);
+  });
 }
 
 function renderStep() {
@@ -163,6 +177,7 @@ function renderStep() {
       const input = document.createElement("input");
       input.type = "number";
       input.min = "1";
+      input.step = "any";
       input.inputMode = "numeric";
       input.placeholder = "مثلاً: 850";
       input.className = "price-input";
@@ -191,12 +206,7 @@ function renderStep() {
     progressBar.style.width = "100%";
     stepText.textContent = "الخطوة الأخيرة";
 
-    summaryBox.innerHTML = steps
-      .map(
-        (s) =>
-          `<div class="summary-row"><span class="summary-label">${s.key}</span><span class="summary-value">${answers[s.key] || ""}</span></div>`
-      )
-      .join("");
+    renderSummary();
     updateWhatsappLink();
   }
 }
