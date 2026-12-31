@@ -92,8 +92,15 @@ function updateWhatsappLink() {
     phone: whatsappNumber,
     text: message
   });
-  sendBtn.href = "https:" + String.fromCharCode(47, 47) + host + String.fromCharCode(47) + "send?" + params.toString();
+  sendBtn.href =
+    "https:" +
+    String.fromCharCode(47, 47) +
+    host +
+    String.fromCharCode(47) +
+    "send?" +
+    params.toString();
 }
+
 
 function submitPrice(step, input) {
   const val = input.value.trim();
