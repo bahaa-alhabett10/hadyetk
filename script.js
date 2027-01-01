@@ -929,7 +929,7 @@ function render() {
       render();
     };
     return;
-  
+  }
   if (state.page === "review") {
     const { percent, firstMissing } = computeCompletion();
     const d = state.orderDetails;
@@ -1022,7 +1022,7 @@ function render() {
       }, 320);
     };
   }
-}
+
 document.querySelectorAll("[data-nav]").forEach((el) => {
   el.onclick = () => {
     state.page = el.getAttribute("data-nav");
