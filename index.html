@@ -757,7 +757,6 @@ margin-top: 18px
   </header>
 
   <main id="app" class="container"></main>
-
   <div id="storyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <img id="storyModalImg" class="ratio-4-5" src="" alt="" />
@@ -783,8 +782,23 @@ margin-top: 18px
   >واتساب</a>
   <button id="scrollTopBtn" type="button" class="scroll-top-btn hidden" aria-label="رجوع لأعلى">↑</button>
 
-  <footer id="siteFooter">صُنع بكل حب بواسطة ATHAR</footer>
+   <footer id="siteFooter">صُنع بكل حب بواسطة ATHAR</footer>
 
-  <script src="script.js" defer></script>
+  <script>
+    window.addEventListener("error", function (e) {
+      var loader = document.getElementById("loader");
+      if (loader) loader.classList.add("done");
+      var box = document.getElementById("app");
+      if (box) {
+        box.innerHTML =
+          '<div class="alert-box" dir="ltr">' +
+          (e.message || "Script error") +
+          " — line " +
+          (e.lineno || "?") +
+          "</div>";
+      }
+    });
+  </script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>
