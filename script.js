@@ -924,12 +924,15 @@ function render() {
         document.getElementById("orderAlert").innerHTML = `<div class="alert-box">${isAr ? "اختار فئة ميزانية أو اكتب مبلغ." : "Choose or enter a budget."}</div>`;
         return;
       }
-      if (state.orderStepIdx < oqs.length - 1) state.orderStepIdx++;
-      else state.page = "review";
+      if (state.questionIdx < buildQuestionsForCategory(cat.id).length - 1) state.questionIdx++;
+      else state.showSectionDone = true;
       render();
     };
     return;
   }
+
+  if (state.page === "order-flow") {
+
   if (state.page === "review") {
     const { percent, firstMissing } = computeCompletion();
     const d = state.orderDetails;
