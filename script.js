@@ -906,7 +906,7 @@ function render() {
     const cnEl = document.getElementById("orderCustName");
     if (cnEl) cnEl.oninput = (e) => { d.customerName = e.target.value; };
 
-    document.getElementById("oBackBtn").onclick = () => {
+        document.getElementById("oBackBtn").onclick = () => {
       if (state.orderStepIdx > 0) state.orderStepIdx--;
       else state.page = "select-categories";
       render();
@@ -930,7 +930,6 @@ function render() {
     };
     return;
   }
-  if (state.page === "order-flow") {
 
   if (state.page === "review") {
     const { percent, firstMissing } = computeCompletion();
@@ -1024,6 +1023,7 @@ function render() {
       }, 320);
     };
   }
+}
 
 document.querySelectorAll("[data-nav]").forEach((el) => {
   el.onclick = () => {
@@ -1071,3 +1071,4 @@ document.getElementById("welcomeSkipBtn").onclick = () => {
   document.getElementById("welcomeOverlay").classList.add("hidden");
 };
 render();
+      
