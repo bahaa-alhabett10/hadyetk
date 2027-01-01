@@ -928,7 +928,7 @@ function render() {
       else state.page = "review";
       render();
     };
-    return;
+  return;
   }
   if (state.page === "order-flow") {
 
